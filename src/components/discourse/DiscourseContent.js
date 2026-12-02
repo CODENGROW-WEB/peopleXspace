@@ -1,54 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { Plus } from "lucide-react";
+import { discourseQuotes as quotes } from "@/data/discourseQuotes";
 
 export default function DiscourseContent() {
-  const quotes = [
-    {
-      id: 1,
-      quote:
-        "Pletun epsu dolor sit amet, teture adipiscing elit, sed do usmod port dunt ut labore et dolore. Ut enim ad minim veniam exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.mollit anim id est laborum.",
-      author: "OLLIE CASTRO",
-    },
-    {
-      id: 2,
-      quote:
-        "Eget cursus purus. Ut tempor iaculis dolor, eget pharetra lorem gravida vel. Nunc dignissim mauris ac est fermentum, et sodales sem interdum. Integer ac augue urna. In condimentum quis odio eu blandit. Etiam a diam sit amet erat varius molestie.",
-      author: "ELENA ROSTOVA",
-    },
-    {
-      id: 3,
-      quote:
-        "Architecture should speak of its time and place, but yearn for timelessness. Design is not just what it looks like and feels like. Design is how it functions, inspires, and elevates everyday existence.",
-      author: "MARCUS CHEN",
-    },
-    {
-      id: 4,
-      quote:
-        "Simplicity is about subtracting the obvious and adding the meaningful. Every spatial threshold should offer a dialogue between tactile natural materials, framed vistas, and sculpted natural light.",
-      author: "CHARLI HOPPER",
-    },
-    {
-      id: 5,
-      quote:
-        "True contemporary minimalism does not strip away personality; it strips away distraction. When the superfluous is removed, the soul of craftsmanship, raw texture, and shadow takes center stage.",
-      author: "NYLAH RUIZ",
-    },
-  ];
 
   return (
     <div className="w-full bg-white text-neutral-900 pb-28 sm:pb-36 overflow-hidden">
       {/* ============================================================== */}
-      {/* 1. TOP HERO: MINIMAL HOME DESIGN                               */}
+      {/* 1. TOP HERO: THE DISCOURSE                                     */}
       {/* ============================================================== */}
       <section className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[21/9] min-h-[460px] sm:min-h-[520px] lg:min-h-[600px] overflow-hidden bg-neutral-100">
-        {/* Background Image: Woman by pool in front of modern architecture */}
+        {/* Background Image: Collective discussion under pine tree */}
         <Image
-          src="/images/slide-2.jpg"
-          alt="Minimal Home Design - Modern architecture by water"
+          src="/images/discourse-hero.webp"
+          alt="The Discourse - Collective architectural conversation"
           fill
           priority
           className="object-cover object-center"
@@ -56,7 +23,7 @@ export default function DiscourseContent() {
         />
 
         {/* Subtle dark vignette on bottom-left for crisp text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none md:bg-gradient-to-r md:from-black/30 md:via-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent pointer-events-none md:bg-gradient-to-r md:from-black/45 md:via-black/15" />
 
         {/* Social Icons on Far Left Edge (Desktop) */}
         <div className="hidden sm:flex absolute left-6 sm:left-10 top-1/3 -translate-y-1/2 z-20 flex-col items-center gap-5 text-white/80">
@@ -107,51 +74,25 @@ export default function DiscourseContent() {
 
 
 
-        {/* Text Overlay: MINIMAL HOME DESIGN + VIEW MORE */}
+        {/* Text Overlay: THE DISCOURSE */}
         <div className="absolute inset-0 z-10 flex flex-col justify-end p-8 sm:p-12 md:p-16 lg:p-20">
           <div className="max-w-4xl">
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tight leading-[0.92] drop-shadow-sm mb-6"
+              className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tight leading-[0.92] drop-shadow-sm"
             >
-              MINIMAL HOME
-              <br />
-              DESIGN
+              THE DISCOURSE
             </motion.h1>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-            >
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-2 bg-white hover:bg-neutral-100 text-black text-[11px] font-bold uppercase tracking-[0.2em] px-6 py-3.5 shadow-xl transition-all duration-200 hover:scale-105"
-              >
-                <Plus size={14} className="text-black" />
-                <span>VIEW MORE</span>
-              </Link>
-            </motion.div>
           </div>
         </div>
       </section>
 
       {/* ============================================================== */}
-      {/* 2. MIDDLE CONTENT: ABOUT US + OVER 10 YEARS IN THE GAME        */}
+      {/* 2. MIDDLE CONTENT: ABOUT US + QUESTION HEADLINE                */}
       {/* ============================================================== */}
-      <section className="max-w-5xl mx-auto px-6 sm:px-10 pt-20 sm:pt-28 pb-12 sm:pb-16 text-center">
-        {/* Centered Small Heading: ABOUT US */}
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-          className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-black mb-8"
-        >
-          ABOUT US
-        </motion.h2>
+      <section className="max-w-6xl mx-auto px-6 sm:px-10 pt-20 sm:pt-28 pb-12 sm:pb-16 text-center">
 
         {/* Centered Body Paragraphs */}
         <motion.div
@@ -183,73 +124,31 @@ export default function DiscourseContent() {
           </p>
         </motion.div>
 
-        {/* Giant Centered Headline: OVER 10 YEARS IN THE GAME */}
+        {/* Giant Centered Headline + Italic Sub-question */}
         <motion.h3
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-black leading-[1.05] mb-14 sm:mb-20"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black uppercase tracking-tight text-black leading-[1.1] max-w-4xl mx-auto mb-6 sm:mb-8"
         >
-          OVER 10 YEARS
-          <br />
-          IN THE GAME
+          Do people shape cities, or do cities shape the people who inhabit them?
         </motion.h3>
 
-        {/* Two-Column Grid: Between People and Spaces / What are we yet to question? */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 lg:gap-20 text-left mb-24 sm:mb-32">
-          {/* Column 1: Between People and Spaces */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-          >
-            <h4 className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-black mb-4">
-              Between People and Spaces
-            </h4>
-            <p className="text-neutral-600 text-sm sm:text-base leading-relaxed font-serif">
-              <a
-                href="https://www.instagram.com/peoplexspaces?fqnt=MXQ4bmM0dXIyYTJrag%3D%3D&utm_source=qr"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-black underline underline-offset-4 decoration-neutral-300 hover:decoration-black transition-colors"
-              >
-                People × Spaces
-              </a>{" "}
-              is an independent editorial platform that examines architecture through the intersecting lenses of people, place, and culture. We look beyond buildings as finished objects to explore the political, social, cultural and environmental forces that shape the built world. From the geographies that influence how we build to the materials we extract, the communities we design for and the histories embedded in our cities, we are interested in the many conditions that give architecture its meaning. Looking across contexts, cultures and geographies, we bring together projects, practices and perspectives that question familiar narratives and offer new ways of understanding how architecture shapes, and is shaped by, the world around us.
-            </p>
-          </motion.div>
-
-          {/* Column 2: What are we yet to question? */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
-          >
-            <h4 className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-black mb-4">
-              What are we yet to question?
-            </h4>
-            <p className="text-neutral-600 text-sm sm:text-base leading-relaxed font-serif">
-              At{" "}
-              <a
-                href="https://www.instagram.com/peoplexspaces?fqnt=MXQ4bmM0dXIyYTJrag%3D%3D&utm_source=qr"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-black underline underline-offset-4 decoration-neutral-300 hover:decoration-black transition-colors"
-              >
-                People × Spaces
-              </a>
-              , we believe architectural conversations should go beyond familiar narratives and established ways of thinking. We curate projects that explore alternative approaches, challenge conventions and offer new possibilities for the built environment. Alongside these, our articles investigate emerging ideas, overlooked perspectives and questions that deserve closer attention. Rather than simply presenting what is being built, we examine what makes these approaches significant, what they bring to the conversation, and what they might make possible.
-            </p>
-          </motion.div>
-        </div>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="font-serif italic font-normal text-neutral-600 text-lg sm:text-xl md:text-2xl leading-relaxed max-w-3xl mx-auto mb-20 sm:mb-28"
+        >
+          Are we shaping our cities, or simply adapting to the cities shaped for us?
+        </motion.p>
 
         {/* ============================================================== */}
-        {/* 3. 5 QUOTE BLOCKS STACKED VERTICALLY SEPARATELY                */}
+        {/* 3. 3 QUOTE BLOCKS STACKED VERTICALLY SEPARATELY                */}
         {/* ============================================================== */}
-        <div className="flex flex-col gap-20 sm:gap-28 max-w-3xl mx-auto">
+        <div className="flex flex-col gap-16 sm:gap-20 max-w-5xl mx-auto">
           {quotes.map((item, idx) => (
             <motion.div
               key={item.id}
@@ -260,7 +159,7 @@ export default function DiscourseContent() {
               className="flex flex-col items-center text-center relative"
             >
               {/* Double Quote SVG Icon */}
-              <div className="mb-6 flex justify-center text-neutral-900">
+              <div className="mb-5 flex justify-center text-neutral-900">
                 <svg
                   className="w-7 h-7 fill-current"
                   viewBox="0 0 26 20"
@@ -271,18 +170,36 @@ export default function DiscourseContent() {
               </div>
 
               {/* Quote Body Paragraph */}
-              <blockquote className="text-base sm:text-lg md:text-[19px] font-serif italic text-neutral-600 leading-relaxed max-w-2xl px-4 mb-5">
-                &ldquo;{item.quote}&rdquo;
+              <blockquote className="text-sm sm:text-base md:text-[17px] font-serif italic text-neutral-600 leading-[1.45] max-w-5xl px-4 mb-5 space-y-2.5">
+                {item.paragraphs.map((para, pIdx) => (
+                  <p key={pIdx}>
+                    {pIdx === 0 ? "\u201C" : ""}
+                    {para}
+                    {pIdx === item.paragraphs.length - 1 ? "\u201D" : ""}
+                  </p>
+                ))}
               </blockquote>
 
-              {/* Author in Bold Uppercase */}
-              <cite className="not-italic text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-black block">
-                {item.author}
+              {/* Author & Role (Matched to Team Card Style) */}
+              <cite className="not-italic block">
+                <a
+                  href={item.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-base sm:text-lg font-bold tracking-tight text-black hover:underline underline-offset-4 decoration-neutral-400 hover:decoration-black transition-colors"
+                >
+                  {item.author}
+                </a>
+                {item.role && (
+                  <span className="block text-xs text-neutral-500 mt-1">
+                    {item.role}
+                  </span>
+                )}
               </cite>
 
               {/* Subtle divider between items (except the last one) */}
               {idx < quotes.length - 1 && (
-                <div className="w-12 h-[1px] bg-neutral-200 mt-20 sm:mt-28" />
+                <div className="w-12 h-[1px] bg-neutral-200 mt-16 sm:mt-20" />
               )}
             </motion.div>
           ))}

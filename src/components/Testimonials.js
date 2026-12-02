@@ -3,45 +3,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { discourseQuotes as testimonials } from "@/data/discourseQuotes";
 
 export default function Testimonials() {
-  const testimonials = [
-    {
-      id: 1,
-      quote:
-        "Pletun epsu dolor sit amet, teture adipiscing elit, sed do usmod port dunt ut labore et dolore. Ut enim ad minim veniam exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.mollit anim id est laborum.",
-      author: "OLLIE CASTRO",
-      role: "Architect",
-    },
-    {
-      id: 2,
-      quote:
-        "Eget cursus purus. Ut tempor iaculis dolor, eget pharetra lorem gravida vel. Nunc dignissim mauris ac est fermentum, et sodales sem interdum. Integer ac augue urna. In condimentum quis odio eu blandit. Etiam a diam sit amet erat varius molestie.",
-      author: "ELENA ROSTOVA",
-      role: "Interior Designer",
-    },
-    {
-      id: 3,
-      quote:
-        "Architecture should speak of its time and place, but yearn for timelessness. Design is not just what it looks like and feels like. Design is how it functions, inspires, and elevates everyday existence.",
-      author: "MARCUS CHEN",
-      role: "Urban Planner",
-    },
-    {
-      id: 4,
-      quote:
-        "Simplicity is about subtracting the obvious and adding the meaningful. Every spatial threshold should offer a dialogue between tactile natural materials, framed vistas, and sculpted natural light.",
-      author: "CHARLI HOPPER",
-      role: "Principal Architect",
-    },
-    {
-      id: 5,
-      quote:
-        "True contemporary minimalism does not strip away personality; it strips away distraction. When the superfluous is removed, the soul of craftsmanship, raw texture, and shadow takes center stage.",
-      author: "NYLAH RUIZ",
-      role: "Lead Architect",
-    },
-  ];
 
   const [[page, direction], setPage] = useState([0, 0]);
 
@@ -76,7 +40,7 @@ export default function Testimonials() {
     >
 
 
-      <div className="max-w-4xl mx-auto relative flex flex-col items-center text-center">
+      <div className="max-w-7xl mx-auto relative flex flex-col items-center text-center">
         {/* Double Quote SVG Icon */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
@@ -110,18 +74,33 @@ export default function Testimonials() {
               }}
               className="flex flex-col items-center w-full"
             >
-              <p className="text-neutral-600 text-sm sm:text-base md:text-lg leading-relaxed italic max-w-2xl px-4 font-serif">
-                &ldquo;{testimonials[page].quote}&rdquo;
-              </p>
+              <div className="text-neutral-600 text-sm sm:text-[15px] md:text-base leading-[1.45] italic max-w-5xl px-10 sm:px-16 font-serif space-y-2.5">
+                {testimonials[page].paragraphs.map((para, pIdx) => (
+                  <p key={pIdx}>
+                    {pIdx === 0 ? "\u201C" : ""}
+                    {para}
+                    {pIdx === testimonials[page].paragraphs.length - 1 ? "\u201D" : ""}
+                  </p>
+                ))}
+              </div>
 
-              {/* Author & Job */}
+              {/* Author & Role */}
               <div className="mt-8">
-                <h5 className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-black">
-                  {testimonials[page].author}
+                <h5 className="text-base sm:text-lg font-bold tracking-tight text-black">
+                  <a
+                    href={testimonials[page].instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline underline-offset-4 decoration-neutral-400 hover:decoration-black transition-colors"
+                  >
+                    {testimonials[page].author}
+                  </a>
                 </h5>
-                <span className="block text-xs text-neutral-400 font-normal mt-1">
-                  {testimonials[page].role}
-                </span>
+                {testimonials[page].role && (
+                  <span className="block text-xs text-neutral-500 mt-1">
+                    {testimonials[page].role}
+                  </span>
+                )}
               </div>
             </motion.div>
           </AnimatePresence>
@@ -145,7 +124,7 @@ export default function Testimonials() {
           </button>
         </div>
 
-        {/* 5-Slide Indicator Dots & Counter */}
+        {/* Slide Indicator Dots & Counter */}
         <div className="flex flex-col items-center gap-3 mt-10">
           <div className="flex items-center gap-2">
             {testimonials.map((t, idx) => (

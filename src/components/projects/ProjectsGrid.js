@@ -6,13 +6,17 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { articles } from "@/data/articles";
 
-export default function ProjectsGrid({ title = "PROJECTS", basePath = "/articles" }) {
+export default function ProjectsGrid({
+  title = "PROJECTS",
+  basePath = "/projects",
+  comingSoon = false,
+}) {
   return (
     <section className="w-full bg-white text-neutral-900 pt-12 pb-28 sm:pb-36 px-6 sm:px-10 lg:px-16">
       <div className="max-w-7xl mx-auto">
         {/* Page Header */}
-        <div className="mb-12 sm:mb-16">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-black leading-none">
+        <div className="mb-10 sm:mb-14">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-black leading-none">
             {title}
           </h1>
         </div>
@@ -35,17 +39,27 @@ export default function ProjectsGrid({ title = "PROJECTS", basePath = "/articles
                 className="flex flex-col group cursor-pointer"
               >
                 <Link href={itemHref} className="flex flex-col">
-                  {/* Card Image */}
-                  <div className="relative w-full aspect-[4/5] overflow-hidden bg-neutral-100">
-                    <Image
-                      src={item.cardImage}
-                      alt={item.cardTitle}
-                      fill
-                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    />
-                    {/* Subtle hover overlay */}
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500 pointer-events-none" />
+                  {/* Card Visual */}
+                  <div className="relative w-full aspect-[4/5] overflow-hidden bg-neutral-100 border border-neutral-200/70">
+                    {comingSoon ? (
+                      <div className="w-full h-full flex items-center justify-center p-6 text-center">
+                        <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-neutral-400 group-hover:text-black transition-colors">
+                          COMING SOON
+                        </span>
+                      </div>
+                    ) : (
+                      <>
+                        <Image
+                          src={item.cardImage}
+                          alt={item.cardTitle}
+                          fill
+                          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        />
+                        {/* Subtle hover overlay */}
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500 pointer-events-none" />
+                      </>
+                    )}
 
                     {/* Arrow hover badge */}
                     <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center opacity-0 group-hover:opacity-100 -translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-md">
@@ -57,19 +71,27 @@ export default function ProjectsGrid({ title = "PROJECTS", basePath = "/articles
                   <div className="flex flex-col mt-4">
                     {/* Title */}
                     <h2 className="text-base sm:text-lg md:text-[19px] font-bold text-neutral-950 group-hover:text-black leading-snug tracking-tight transition-colors">
-                      {item.cardTitle}
+                      {comingSoon ? "Coming Soon" : item.cardTitle}
                     </h2>
 
                     {/* Description */}
                     <p className="text-xs sm:text-[13px] text-neutral-600 font-serif leading-relaxed mt-2 line-clamp-2">
-                      {item.cardDescription}
+                      {comingSoon
+                        ? "New essays and stories related to this space are coming soon."
+                        : item.cardDescription}
                     </p>
 
-                    {/* Metadata: Date | By Author */}
+                    {/* Metadata */}
                     <div className="mt-4 text-[10px] sm:text-[11px] font-semibold tracking-wider text-neutral-400 uppercase">
-                      <span>{item.cardDate}</span>
-                      <span className="mx-2">|</span>
-                      <span>BY {item.cardAuthor}</span>
+                      {comingSoon ? (
+                        <span>COMING SOON</span>
+                      ) : (
+                        <>
+                          <span>{item.cardDate}</span>
+                          <span className="mx-2">|</span>
+                          <span>BY {item.cardAuthor}</span>
+                        </>
+                      )}
                     </div>
                   </div>
                 </Link>

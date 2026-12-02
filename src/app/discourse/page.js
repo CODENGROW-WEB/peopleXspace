@@ -3,9 +3,9 @@ import DiscourseContent from "@/components/discourse/DiscourseContent";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Discourse — Brøk Architecture & Design",
+  title: "The Discourse — People × Spaces",
   description:
-    "Architectural discourse, minimal home design, and critical reflections from industry leaders.",
+    "The Discourse brings together architects, designers, urbanists, writers, and researchers to explore questions at the intersection of people and the built environment.",
 };
 
 export default function DiscoursePage() {

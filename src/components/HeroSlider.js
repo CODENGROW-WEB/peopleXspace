@@ -9,23 +9,26 @@ export default function HeroSlider() {
   const slides = [
     {
       num: "01",
-      title1: "FUTURE CITY",
-      title2: "BUILDINGS",
-      category: "Housing",
+      title1: "Can fungi find their way",
+      title2: "into architecture?",
+      tabTitle: "Anomalia Studio LLP",
+      category: "Material Innovation",
       image: "/images/slide-1.webp",
     },
     {
       num: "02",
-      title1: "MINIMAL HOME",
-      title2: "DESIGN",
-      category: "Housing",
+      title1: "Where Does Caregiving",
+      title2: "Belong in the City?",
+      tabTitle: "Aangan Collaborative LLP",
+      category: "Social Infrastructure",
       image: "/images/slide-2.webp",
     },
     {
       num: "03",
-      title1: "HARMONY OF",
-      title2: "SHAPES",
-      category: "Housing",
+      title1: "Is there life beneath",
+      title2: "a flyover?",
+      tabTitle: "Compartment S4",
+      category: "Urban Public Space",
       image: "/images/slide-3.webp",
     },
   ];
@@ -119,7 +122,7 @@ export default function HeroSlider() {
       {/* Main Hero Content (Masked Split-Text Reveal) */}
       <div className="relative z-20 h-full max-w-7xl mx-auto px-10 sm:px-14 md:px-20 lg:px-24 flex flex-col justify-center pb-28 md:pb-24">
         <AnimatePresence mode="wait">
-          <motion.div key={currentIndex} className="max-w-3xl">
+          <motion.div key={currentIndex} className="max-w-4xl">
             {/* Title Line 1 (Masked slide up) */}
             <div className="overflow-hidden">
               <motion.span
@@ -127,7 +130,7 @@ export default function HeroSlider() {
                 animate={{ y: "0%", opacity: 1 }}
                 exit={{ y: "-115%", opacity: 0 }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className="block text-4xl sm:text-6xl md:text-7xl lg:text-[84px] font-extrabold uppercase tracking-tight text-white leading-[1] select-none drop-shadow-sm"
+                className="block text-3xl sm:text-5xl md:text-6xl lg:text-[64px] font-extrabold uppercase tracking-tight text-white leading-[1.06] select-none drop-shadow-sm"
               >
                 {currentSlide.title1}
               </motion.span>
@@ -140,7 +143,7 @@ export default function HeroSlider() {
                 animate={{ y: "0%", opacity: 1 }}
                 exit={{ y: "-115%", opacity: 0 }}
                 transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="block text-4xl sm:text-6xl md:text-7xl lg:text-[84px] font-extrabold uppercase tracking-tight text-white leading-[1] select-none drop-shadow-sm"
+                className="block text-3xl sm:text-5xl md:text-6xl lg:text-[64px] font-extrabold uppercase tracking-tight text-white leading-[1.06] select-none drop-shadow-sm"
               >
                 {currentSlide.title2}
               </motion.span>
@@ -207,7 +210,7 @@ export default function HeroSlider() {
                     isActive ? "text-black font-extrabold" : "text-neutral-500 group-hover:text-black"
                   }`}
                 >
-                  {slide.title1} {slide.title2}
+                  {slide.tabTitle}
                 </p>
 
                 {/* Category */}

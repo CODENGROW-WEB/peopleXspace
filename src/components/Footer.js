@@ -9,31 +9,13 @@ export default function Footer() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const newsItems = [
-    {
-      date: "October 12, 2021",
-      title: "INTERNATIONAL WORLD",
-      href: "#",
-    },
-    {
-      date: "October 12, 2021",
-      title: "THE 5TH WORLD LIBRARY",
-      href: "#",
-    },
-    {
-      date: "October 12, 2021",
-      title: "EXTENSIONS OF MEDIA",
-      href: "#",
-    },
-  ];
-
   return (
     <footer className="relative w-full bg-[#0d0d0d] text-white pt-20 pb-12 overflow-hidden border-t border-neutral-900">
 
 
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-        {/* 4-Column Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-14 pb-16">
+        {/* 3-Column Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 pb-16">
           {/* Column 1: Brand & Bio */}
           <div className="flex flex-col gap-6">
             <Link href="/" className="inline-block group">
@@ -46,10 +28,14 @@ export default function Footer() {
               />
             </Link>
 
-            <p className="text-neutral-400 text-xs sm:text-[13px] leading-relaxed max-w-xs">
-              Showcase your architecture and your magnificent interior design
-              with the Brøk WP theme.
-            </p>
+            <div className="text-neutral-400 text-xs sm:text-[13px] leading-relaxed max-w-xs space-y-2">
+              <p>
+                A publication exploring architecture beyond its physical form.
+              </p>
+              <p className="text-neutral-300 font-medium">
+                People. Places. Stories.
+              </p>
+            </div>
 
             {/* Social Icons */}
             <div className="flex items-center gap-4 text-neutral-400">
@@ -99,51 +85,20 @@ export default function Footer() {
             </h4>
 
             <p className="text-neutral-400 text-xs sm:text-[13px] leading-relaxed">
-              Feel free to visit our consultation office or contact us for
-              further information.
+              Mumbai, India · Working across geographies
             </p>
 
-            <div className="flex flex-col gap-1 text-xs sm:text-[13px] text-neutral-400 mt-2">
-              <a
-                href="tel:0123456789"
-                className="hover:text-white transition-colors"
-              >
-                Tel: +(012) 345 6789
-              </a>
+            <div className="flex flex-col gap-1 text-xs sm:text-[13px] text-neutral-400 mt-1">
               <a
                 href="mailto:contact@peoplexspaces.com"
                 className="hover:text-white transition-colors"
               >
                 contact@peoplexspaces.com
               </a>
-              <span>7524 14th Avenue NY</span>
             </div>
           </div>
 
-          {/* Column 3: NEWS */}
-          <div className="flex flex-col gap-4">
-            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white">
-              NEWS
-            </h4>
-
-            <div className="flex flex-col gap-4">
-              {newsItems.map((news, i) => (
-                <div key={i} className="group">
-                  <span className="block text-[11px] text-neutral-500 mb-0.5">
-                    {news.date}
-                  </span>
-                  <Link
-                    href={news.href}
-                    className="text-xs font-bold uppercase tracking-wider text-white hover:text-neutral-300 transition-colors leading-snug"
-                  >
-                    {news.title}
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Column 4: INSTAGRAM */}
+          {/* Column 3: INSTAGRAM */}
           <div className="flex flex-col gap-4">
             <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white">
               INSTAGRAM
@@ -168,7 +123,7 @@ export default function Footer() {
         {/* Bottom Bar: Copyright & Scroll to Top */}
         <div className="pt-8 border-t border-neutral-900/80 flex flex-col sm:flex-row items-center justify-between gap-4 relative">
           <p className="text-[11px] sm:text-xs text-neutral-500 text-center sm:text-left w-full">
-            © 2021 Qode Interactive, All Rights Reserved
+            © 2026 People × Spaces. All rights reserved.
           </p>
 
           {/* Scroll to Top Arrow & Curve */}

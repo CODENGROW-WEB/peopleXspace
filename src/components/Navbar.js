@@ -36,32 +36,11 @@ export default function Navbar() {
     }, 180);
   };
 
-  // Smooth in-page scrolling helper when already on the home page
-  const scrollToSection = (id) => (e) => {
-    if (pathname === "/") {
-      e.preventDefault();
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
-
-  const handleMobileScrollTo = (id) => (e) => {
-    setMobileMenuOpen(false);
-    if (pathname === "/") {
-      e.preventDefault();
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
-
   const isHomeActive = pathname === "/";
   const isProjectsActive = pathname?.startsWith("/projects");
   const isArticlesActive = pathname?.startsWith("/articles");
   const isDiscourseActive = pathname?.startsWith("/discourse");
+  const isAboutActive = pathname?.startsWith("/about");
 
   return (
     <header
@@ -216,12 +195,19 @@ export default function Navbar() {
           <div className="flex items-center gap-8 lg:gap-11 flex-1 justify-end">
             {/* ABOUT US */}
             <Link
-              href="/#about"
-              onClick={scrollToSection("about")}
-              className="text-[12px] font-bold tracking-[0.2em] uppercase text-neutral-700 hover:text-black transition-colors duration-200 relative py-1 group"
+              href="/about"
+              className={`text-[12px] font-bold tracking-[0.2em] uppercase transition-colors duration-200 relative py-1 group ${
+                isAboutActive
+                  ? "text-black"
+                  : "text-neutral-700 hover:text-black"
+              }`}
             >
               <span>ABOUT US</span>
-              <span className="absolute bottom-0 left-0 h-[2px] bg-black transition-all duration-300 ease-out w-0 group-hover:w-full" />
+              <span
+                className={`absolute bottom-0 left-0 h-[2px] bg-black transition-all duration-300 ease-out ${
+                  isAboutActive ? "w-full" : "w-0 group-hover:w-full"
+                }`}
+              />
             </Link>
 
             {/* 3x3 Grid Dots Icon */}
@@ -324,11 +310,15 @@ export default function Navbar() {
               DISCOURSE
             </Link>
 
-            {/* Mobile ABOUT US (Direct in-page scroll, no subpages) */}
+            {/* Mobile ABOUT US */}
             <Link
-              href="/#about"
-              onClick={handleMobileScrollTo("about")}
-              className="text-sm font-bold tracking-[0.2em] uppercase text-neutral-700 hover:text-black py-2"
+              href="/about"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`text-sm font-bold tracking-[0.2em] uppercase py-2 ${
+                isAboutActive
+                  ? "text-black font-extrabold"
+                  : "text-neutral-700 hover:text-black"
+              }`}
             >
               ABOUT US
             </Link>
