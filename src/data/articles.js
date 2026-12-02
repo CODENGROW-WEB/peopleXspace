@@ -5,8 +5,8 @@ export const articles = [
     cardTitle: "Can fungi find their way into architecture?",
     cardDescription:
       "A little fungi, a lot of possibilities. Anomalia Studio takes mycelium from the forest floor to the architectural stage with two installations in Venice and Seoul.",
-    cardDate: "2025",
-    cardAuthor: "ANOMALIA STUDIO LLP",
+    cardDate: "December 2, 2026",
+    cardAuthor: "PeopleXSpaces",
     cardImage: "/images/projects/mycomuseum/mycomuseum-card.jpg",
 
     // Detail Hero Section
@@ -51,18 +51,36 @@ export const articles = [
           "Venice: 3-metre-tall architectural installation | Seoul: Approximately 20 sq. m",
       },
       { label: "PROJECT TYPOLOGY", value: "Public Space" },
-      { label: "ARCHITECTURE FIRM", value: "Anomalia Studio LLP" },
+      {
+        label: "ARCHITECTURE FIRM / STUDIO",
+        parts: [
+          {
+            text: "Anomalia Studio LLP",
+            href: "https://www.instagram.com/anomalia.in/?hl=en",
+          },
+        ],
+      },
       {
         label: "LEAD ARCHITECT(S)",
         value: "Bhakti V Loonawat and Suyash Sawant",
       },
       {
-        label: "PROJECT TEAM",
+        label: "PROJECT TEAM / TEAM OF ARCHITECTS",
         value: "Bhakti V Loonawat, Suyash Sawant and Harsh Parab",
       },
       {
         label: "PHOTOGRAPHY COURTESY",
-        value: "Silvia Miralles Pérez | Keon Kang",
+        parts: [
+          {
+            text: "Silvia Miralles Pérez",
+            href: "https://www.instagram.com/silvia.miralles/",
+          },
+          { text: " | " },
+          {
+            text: "Keon Kang",
+            href: "https://www.instagram.com/depth_s_",
+          },
+        ],
       },
     ],
 
@@ -130,8 +148,8 @@ export const articles = [
     cardTitle: "Is there life beneath a flyover?",
     cardDescription:
       "Beneath Bengaluru’s Shivananda Flyover, Compartment S4 reclaims 350 metres of urban infrastructure as Pause Park, a purpose for an overlooked stretch of the city.",
-    cardDate: "2025",
-    cardAuthor: "COMPARTMENT S4",
+    cardDate: "December 2, 2026",
+    cardAuthor: "PeopleXSpaces",
     cardImage: "/images/projects/pause-park/pause-park-card.jpg",
 
     // Detail Hero Section
@@ -168,15 +186,34 @@ export const articles = [
       { label: "LOCATION", value: "Bengaluru, Karnataka, India" },
       { label: "YEAR OF COMPLETION", value: "2025" },
       { label: "PROJECT AREA", value: "350 m long" },
-      { label: "PROJECT TYPOLOGY", value: "Public Space, Urban Design" },
-      { label: "ARCHITECTURE FIRM", value: "Compartment S4" },
+      { label: "PROJECT TYPOLOGY", value: "Public Space, Urban Design, etc." },
+      {
+        label: "ARCHITECTURE FIRM / STUDIO",
+        parts: [
+          {
+            text: "Compartment S4",
+            href: "https://www.instagram.com/compartment_s4?evlk=djdsMDE4azR2anBs",
+          },
+        ],
+      },
       {
         label: "LEAD ARCHITECT(S)",
         value:
           "Nishita Parmar, Kishan Shah, Vedanti Agarwal, Monik Shah, Aman Amin, Prashik Choudhry, Manuni Patel, Krishna Parikh",
       },
-      { label: "PROJECT TEAM", value: "Priyanka, Yash Mevada, Ananya" },
-      { label: "PHOTOGRAPHY COURTESY", value: "Archana Venson" },
+      {
+        label: "PROJECT TEAM / TEAM OF ARCHITECTS",
+        value: "Priyanka, Yash Mevada, Ananya",
+      },
+      {
+        label: "PHOTOGRAPHY COURTESY",
+        parts: [
+          {
+            text: "Archana Venson",
+            href: "https://www.instagram.com/archanavenson?knvt=MXdpOW9mcTd2OGRiOQ%3D%3D",
+          },
+        ],
+      },
     ],
 
     // Editorial Pull Quote
@@ -247,8 +284,8 @@ export const articles = [
     cardTitle: "Where Does Caregiving Belong in the City?",
     cardDescription:
       "Through four breastfeeding centres across Surat, Aangan Collaborative reconsiders how public infrastructure can make space for caregiving without asking women to withdraw from public life.",
-    cardDate: "2024",
-    cardAuthor: "AANGAN COLLABORATIVE LLP",
+    cardDate: "December 2, 2026",
+    cardAuthor: "PeopleXSpaces",
     cardImage: "/images/projects/she-block/she-block-card.jpg",
 
     // Detail Hero Section
@@ -284,13 +321,34 @@ export const articles = [
       { label: "YEAR OF COMPLETION", value: "2024" },
       { label: "PROJECT AREA", value: "74.3 Sq.m" },
       { label: "PROJECT TYPOLOGY", value: "Public Space" },
-      { label: "ARCHITECTURE FIRM", value: "Aangan Collaborative LLP" },
-      { label: "LEAD ARCHITECT(S)", value: "Vishal Shah, Vishal Desai" },
-      { label: "PROJECT LEAD", value: "Prakruti Desai" },
+      {
+        label: "ARCHITECTURE FIRM / STUDIO",
+        parts: [
+          {
+            text: "Aangan Collaborative LLP",
+            href: "https://www.instagram.com/aangan_architects/?hl=en",
+          },
+        ],
+      },
+      {
+        label: "LEAD ARCHITECT(S)",
+        value: "Ar. Vishal Shah, Ar. Vishal Desai",
+      },
+      { label: "PROJECT LEAD", value: "Ar. Prakruti Desai" },
       { label: "PROJECT TEAM", value: "Aesha Shah, Harry Icecreamwala" },
       {
         label: "PHOTOGRAPHY COURTESY",
-        value: "Tarun Hirapara, Shivam Vasava",
+        parts: [
+          {
+            text: "Tarun Hirapara",
+            href: "https://www.instagram.com/neesaar.tarun/",
+          },
+          { text: ", " },
+          {
+            text: "Shivam Vasava",
+            href: "https://www.instagram.com/studio.vvas/",
+          },
+        ],
       },
     ],
 

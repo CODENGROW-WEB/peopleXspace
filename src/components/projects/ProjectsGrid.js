@@ -75,14 +75,14 @@ export default function ProjectsGrid({
                     </h2>
 
                     {/* Description */}
-                    <p className="text-xs sm:text-[13px] text-neutral-600 font-serif leading-relaxed mt-2 line-clamp-2">
+                    <p className="text-xs sm:text-[13px] text-neutral-600 font-serif italic leading-relaxed mt-2 line-clamp-2">
                       {comingSoon
                         ? "New essays and stories related to this space are coming soon."
                         : item.cardDescription}
                     </p>
 
                     {/* Metadata */}
-                    <div className="mt-4 text-[10px] sm:text-[11px] font-semibold tracking-wider text-neutral-400 uppercase">
+                    <div className="mt-4 text-[10px] sm:text-[11px] font-semibold italic tracking-wider text-neutral-400 uppercase">
                       {comingSoon ? (
                         <span>COMING SOON</span>
                       ) : (

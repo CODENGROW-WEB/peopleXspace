@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -12,29 +12,13 @@ export default function ArticleDetailView({
   backLabel = "BACK TO PROJECTS",
 }) {
   const scrollRef = useRef(null);
-  const [heroIndex, setHeroIndex] = useState(0);
 
   if (!article) return null;
 
-  const heroSlides =
-    article.heroImages?.length > 0
-      ? article.heroImages
-      : [
-          {
-            src: article.heroImage || article.cardImage,
-            alt: article.heroAlt || article.cardTitle,
-          },
-        ];
-
-  const currentHero = heroSlides[heroIndex % heroSlides.length];
-
-  const handleNextHero = () => {
-    setHeroIndex((prev) => (prev + 1) % heroSlides.length);
-  };
-
-  const handlePrevHero = () => {
-    setHeroIndex((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
-  };
+  const heroImageSrc =
+    article.heroImage || article.heroImages?.[0]?.src || article.cardImage;
+  const heroImageAlt =
+    article.heroAlt || article.heroImages?.[0]?.alt || article.cardTitle;
 
   const sections =
     article.sections?.length > 0
@@ -86,43 +70,13 @@ export default function ArticleDetailView({
       >
         <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[82vh] min-h-[360px] sm:min-h-[480px] overflow-hidden bg-neutral-100 group">
           <Image
-            key={currentHero.src}
-            src={currentHero.src}
-            alt={currentHero.alt || article.cardTitle}
+            src={heroImageSrc}
+            alt={heroImageAlt}
             fill
             priority
             className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-103"
             sizes="100vw"
           />
-
-          {/* Navigation Arrows on Right Edge */}
-          {heroSlides.length > 1 && (
-            <div className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-1 bg-white/90 backdrop-blur-xs p-1 shadow-sm">
-              <button
-                type="button"
-                onClick={handleNextHero}
-                aria-label="Next slide"
-                className="p-1 text-neutral-700 hover:text-black transition-colors focus:outline-none cursor-pointer"
-              >
-                <ArrowRight size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={handlePrevHero}
-                aria-label="Previous slide"
-                className="p-1 text-neutral-700 hover:text-black transition-colors focus:outline-none cursor-pointer"
-              >
-                <ArrowLeft size={14} />
-              </button>
-            </div>
-          )}
-
-          {/* Slide Counter when multiple hero images exist */}
-          {heroSlides.length > 1 && (
-            <div className="absolute left-4 sm:left-8 bottom-4 z-20 bg-black/60 text-white text-[10px] font-bold tracking-[0.2em] px-2.5 py-1 backdrop-blur-xs">
-              0{(heroIndex % heroSlides.length) + 1} / 0{heroSlides.length}
-            </div>
-          )}
 
           {/* Decorative Curved Accent Mark on Bottom Right */}
           <div className="absolute right-3 sm:right-6 bottom-3 z-10 pointer-events-none text-neutral-900">
@@ -142,9 +96,9 @@ export default function ArticleDetailView({
       </motion.div>
 
       {/* Headline, DEK, Overview Body Copy & Metadata Grid */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 mb-20 sm:mb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          {/* Left Column: Masked Heading, DEK, and Overview Paragraph */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 mb-16 sm:mb-20">
+        {/* Heading & Subtitle */}
+        <div className="grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="overflow-hidden mb-5">
               <motion.h1
@@ -162,17 +116,23 @@ export default function ArticleDetailView({
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.15 }}
-                className="text-neutral-800 text-base sm:text-lg font-serif italic leading-relaxed max-w-2xl mb-6"
+                className="text-neutral-800 text-base sm:text-lg font-serif italic leading-relaxed text-justify max-w-2xl mb-5"
               >
                 {article.heroSubtitle}
               </motion.p>
             )}
+          </div>
+        </div>
 
+        {/* Overview Paragraph, Pull Quote & Right Metadata (Aligned at Paragraph Start) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          {/* Left Column: Overview Paragraph & Editorial Pull Quote */}
+          <div className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex flex-col gap-5 text-neutral-600 text-sm sm:text-[15px] leading-relaxed max-w-2xl font-serif"
+              className="flex flex-col gap-5 text-neutral-600 text-sm sm:text-[15px] leading-relaxed text-justify max-w-2xl font-serif"
             >
               {(Array.isArray(article.overviewText)
                 ? article.overviewText
@@ -183,6 +143,25 @@ export default function ArticleDetailView({
                   <p key={idx}>{para}</p>
                 ))}
             </motion.div>
+
+            {article.quote && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.7 }}
+                className="mt-5 max-w-2xl"
+              >
+                <blockquote className="text-lg sm:text-xl md:text-2xl lg:text-[24px] font-serif text-neutral-800 leading-[1.35] tracking-normal text-justify">
+                  &ldquo;{article.quote}&rdquo;
+                </blockquote>
+                {article.quoteAuthor && (
+                  <p className="mt-3 text-xs sm:text-sm font-serif italic text-neutral-500">
+                    {article.quoteAuthor}
+                  </p>
+                )}
+              </motion.div>
+            )}
           </div>
 
           {/* Right Column: Project Metadata */}
@@ -190,80 +169,40 @@ export default function ArticleDetailView({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="lg:col-span-5 flex flex-col gap-3.5 text-xs border-t lg:border-t-0 pt-6 lg:pt-2 border-neutral-100"
+            className="lg:col-span-5 flex flex-col gap-3.5 text-xs border-t lg:border-t-0 pt-6 lg:pt-0.5 border-neutral-100"
           >
             {article.metadata?.map((item) => (
               <div key={item.label} className="flex items-baseline gap-3">
-                <span className="font-extrabold uppercase tracking-wider text-black w-36 sm:w-40 shrink-0">
+                <span className="font-normal uppercase tracking-wider text-black w-40 sm:w-44 shrink-0">
                   {item.label}:
                 </span>
                 <span className="text-neutral-600 font-medium leading-relaxed">
-                  {item.value}
+                  {item.parts
+                    ? item.parts.map((part, idx) =>
+                        part.href ? (
+                          <a
+                            key={idx}
+                            href={part.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline underline-offset-4 decoration-neutral-300 hover:text-black hover:decoration-black transition-colors"
+                          >
+                            {part.text}
+                          </a>
+                        ) : (
+                          <span key={idx}>{part.text}</span>
+                        )
+                      )
+                    : item.value}
                 </span>
               </div>
             ))}
-
-            {/* Social Share */}
-            <div className="flex items-center gap-3 pt-2">
-              <span className="font-extrabold uppercase tracking-wider text-black w-36 sm:w-40 shrink-0">
-                SHARE:
-              </span>
-              <div className="flex items-center gap-3 text-neutral-600 font-serif italic text-sm">
-                <a
-                  href="https://www.instagram.com/peoplexspaces?fqnt=MXQ4bmM0dXIyYTJrag%3D%3D&utm_source=qr"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Share on Instagram"
-                  className="hover:text-black transition-colors"
-                >
-                  ig
-                </a>
-                <a
-                  href="https://www.linkedin.com/company/peoplexspaces/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Share on LinkedIn"
-                  className="hover:text-black transition-colors"
-                >
-                  li
-                </a>
-                <a
-                  href="mailto:?subject=Article&body=Check%20out%20this%20article"
-                  aria-label="Share via Email"
-                  className="hover:text-black transition-colors"
-                >
-                  mail
-                </a>
-              </div>
-            </div>
           </motion.div>
         </div>
       </div>
 
       {/* ============================================================== */}
-      {/* 2. MIDDLE SECTION: EDITORIAL PULL QUOTE                         */}
-      {/* ============================================================== */}
-      {article.quote && (
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8 }}
-          className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 pt-12 pb-14 border-t border-neutral-100"
-        >
-          <blockquote className="text-lg sm:text-xl md:text-2xl lg:text-[24px] font-serif text-neutral-800 leading-[1.35] tracking-normal max-w-3xl">
-            &ldquo;{article.quote}&rdquo;
-          </blockquote>
-          {article.quoteAuthor && (
-            <p className="mt-3 text-xs sm:text-sm font-serif italic text-neutral-500">
-              {article.quoteAuthor}
-            </p>
-          )}
-        </motion.div>
-      )}
-
-      {/* ============================================================== */}
-      {/* 3. ALTERNATING HORIZONTAL BANNERS & VERTICAL FEATURE SECTIONS  */}
+      {/* 2. ALTERNATING HORIZONTAL BANNERS & VERTICAL FEATURE SECTIONS  */}
       {/* ============================================================== */}
       {sections.map((section, sIdx) => (
         <div key={sIdx}>
@@ -302,7 +241,7 @@ export default function ArticleDetailView({
               </div>
               {section.bannerCaption && (
                 <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-                  <p className="mt-3 text-[11px] text-neutral-500 font-serif leading-relaxed">
+                  <p className="mt-3 text-[11px] text-neutral-500 font-serif leading-relaxed text-justify">
                     {section.bannerCaption}
                   </p>
                 </div>
@@ -325,7 +264,7 @@ export default function ArticleDetailView({
                   {section.title}
                 </h2>
 
-                <div className="flex flex-col gap-6 text-sm sm:text-[15px] font-serif text-neutral-600 leading-relaxed">
+                <div className="flex flex-col gap-6 text-sm sm:text-[15px] font-serif text-neutral-600 leading-relaxed text-justify">
                   {section.paragraphs?.map((paragraph, pIdx) => (
                     <p key={pIdx}>{paragraph}</p>
                   ))}
@@ -351,7 +290,7 @@ export default function ArticleDetailView({
                     />
                   </div>
                   {section.imageCaption && (
-                    <p className="mt-3 text-[11px] text-neutral-500 font-serif leading-relaxed">
+                    <p className="mt-3 text-[11px] text-neutral-500 font-serif leading-relaxed text-justify">
                       {section.imageCaption}
                     </p>
                   )}
@@ -389,7 +328,7 @@ export default function ArticleDetailView({
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 </div>
-                <p className="mt-3 text-[11px] text-neutral-500 font-serif leading-relaxed">
+                <p className="mt-3 text-[11px] text-neutral-500 font-serif leading-relaxed text-justify">
                   {item.caption}
                 </p>
               </motion.div>

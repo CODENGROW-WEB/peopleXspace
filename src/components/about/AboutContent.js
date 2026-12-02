@@ -133,21 +133,26 @@ export default function AboutContent() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-5xl"
+          className="max-w-4xl"
         >
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-black leading-none mb-6 sm:mb-8">
             ABOUT US
           </h1>
 
-          <p className="text-xl sm:text-2xl md:text-[28px] font-medium tracking-tight leading-[1.38] text-neutral-500">
+          <p className="text-neutral-600 font-serif text-base sm:text-lg md:text-[18px] leading-relaxed">
             Through architectural projects, critical essays and conversations with
             architects, designers, urbanists and writers,{" "}
-            <span className="text-black font-semibold">
-              People &times; Spaces is an independent publication exploring
-              architecture, urbanism and the cultural and social forces that
-              shape the spaces we inhabit.
-            </span>{" "}
-            A collective of curious minds exploring the ideas, people and
+            <a
+              href="https://www.instagram.com/peoplexspaces?fqnt=MXQ4bmM0dXIyYTJrag%3D%3D&utm_source=qr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-black underline underline-offset-4 decoration-neutral-300 hover:decoration-black transition-colors"
+            >
+              People &times; Spaces
+            </a>{" "}
+            is an independent publication exploring architecture, urbanism and
+            the cultural and social forces that shape the spaces we inhabit. A
+            collective of curious minds exploring the ideas, people and
             perspectives that shape how we design, build and inhabit our world.
           </p>
         </motion.div>

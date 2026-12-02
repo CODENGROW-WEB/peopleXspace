@@ -5,7 +5,7 @@ export const discourseQuotes = [
       'Look closely at any Indian metropolis and a pattern emerges: plans are drawn for an "average citizen" who barely exists. Fast, productive, always on the move. Everyone else gets pushed to the margins, and not only the geographic ones. These margins are perceived, drawn along class, caste, gender and age, deciding who may linger and who is "out of place." Yet the excluded keep showing up. A grandfather dashes across a signal never timed for him. A woman reclaims the promenade by "just watching the kids." A vendor sells his service, one eye out for the police. None wait for an invitation. It\'s Kabaddi: raid the territory, hold your breath, return unscathed. Meanwhile, the city guards its sanitised order and sells off public space to private gates.',
       "So whose city is it? And what if architects & planners learned from those who play daily?",
     ],
-    author: "Ar. Yagnik",
+    author: "Ar. Yagnik Bhatija",
     role: "Architect, Academician & Design Leader",
     instagramUrl: "https://www.instagram.com/yagnikb?bqrl=MXY3Ym5pM2lvc3JxMA==",
   },
