@@ -31,7 +31,7 @@ const teamMembers = [
     image: "/images/team/gauri-sharma.webp",
     bio: "An architect and a creative enthusiast by passion, she enjoys exploring different forms of visual storytelling. With an interest in architecture, design and motion graphics, she brings together spatial thinking and visual creativity to communicate ideas in unique ways.",
     quote:
-      "\u201CBeyond the drawing board, I enjoy getting lost in a good book, picking up new skills and occasionally going down a creative rabbit hole.\u201D",
+      "\u201CBeyond plans, drawings and site coordination, I enjoy exploring ideas through books, learning new skills and following the occasional creative rabbit hole.\u201D",
   },
 ];
 
@@ -115,7 +115,7 @@ function TeamFlipCard({ member, index }) {
             </p>
           </div>
 
-          <p className="text-xs sm:text-[13px] italic font-serif text-neutral-500 leading-[1.5] pt-4 mt-4 border-t border-neutral-200/80">
+          <p className="text-xs sm:text-[13px] italic font-serif text-[#CA8A04] leading-[1.5] pt-4 mt-4 border-t border-neutral-200/80">
             {member.quote}
           </p>
         </div>
