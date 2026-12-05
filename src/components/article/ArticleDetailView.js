@@ -141,7 +141,7 @@ export default function ArticleDetailView({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="lg:col-span-5 flex flex-col gap-3.5 text-sm sm:text-[15px] font-serif leading-relaxed border-t lg:border-t-0 pt-6 lg:pt-0 border-neutral-100"
+            className="lg:col-span-5 flex flex-col gap-3.5 text-sm sm:text-[15px] font-serif leading-relaxed border-t lg:border-t-0 pt-6 lg:pt-12 border-neutral-100"
           >
             {article.metadata?.map((item) => (
               <div key={item.label} className="flex items-baseline gap-3">

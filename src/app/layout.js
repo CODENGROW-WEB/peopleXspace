@@ -19,7 +19,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
-  title: "Brøk — Architecture & Interior Design",
+  title: "People × Spaces",
   description: "Modern architecture and minimalist design studio portfolio.",
 };
 

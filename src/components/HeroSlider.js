@@ -113,7 +113,7 @@ export default function HeroSlider() {
 
         {/* Email */}
         <a
-          href="mailto:contact@peoplexspaces.com"
+          href="mailto:pxspaces@gmail.com"
           aria-label="Email"
           className="w-7 h-7 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:scale-110 transition-all text-xs"
         >

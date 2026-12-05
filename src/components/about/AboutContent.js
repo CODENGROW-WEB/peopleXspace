@@ -238,10 +238,10 @@ export default function AboutContent() {
               Good conversations can start anywhere. Let’s start one here.
             </p>
             <a
-              href="mailto:contact@peoplexspaces.com"
+              href="mailto:pxspaces@gmail.com"
               className="inline-flex items-center gap-2.5 bg-[#EAB308] text-white hover:bg-[#CA8A04] transition-colors text-xs font-bold uppercase tracking-[0.2em] px-6 py-3.5 shadow-sm"
             >
-              <span>contact@peoplexspaces.com</span>
+              <span>pxspaces@gmail.com</span>
             </a>
           </div>
         </motion.div>

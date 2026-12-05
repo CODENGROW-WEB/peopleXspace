@@ -22,7 +22,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-plus-jakarta), var(--font-geist-sans), sans-serif;
 }
 
 /* Custom Cursor: hide default OS cursor on mouse / fine-pointer devices */

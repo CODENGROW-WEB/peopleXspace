@@ -67,7 +67,7 @@ export default function Footer() {
 
               {/* Email */}
               <a
-                href="mailto:contact@peoplexspaces.com"
+                href="mailto:pxspaces@gmail.com"
                 aria-label="Email"
                 className="hover:text-white transition-colors"
               >
@@ -90,10 +90,10 @@ export default function Footer() {
 
             <div className="flex flex-col gap-1 text-xs sm:text-[13px] text-neutral-400 mt-1">
               <a
-                href="mailto:contact@peoplexspaces.com"
+                href="mailto:pxspaces@gmail.com"
                 className="hover:text-white transition-colors"
               >
-                contact@peoplexspaces.com
+                pxspaces@gmail.com
               </a>
             </div>
           </div>

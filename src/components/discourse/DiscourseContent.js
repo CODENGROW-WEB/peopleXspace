@@ -58,7 +58,7 @@ export default function DiscourseContent() {
             </svg>
           </a>
           <a
-            href="mailto:contact@peoplexspaces.com"
+            href="mailto:pxspaces@gmail.com"
             aria-label="Email"
             className="text-white hover:text-white/60 transition-colors"
           >
