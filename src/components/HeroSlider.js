@@ -23,7 +23,7 @@ export default function HeroSlider() {
       title2: "Belong in the City?",
       tabTitle: "Aangan Collaborative LLP",
       category: "Social Infrastructure",
-      image: "/images/slide-2.webp",
+      image: "/images/slide-2.jpg",
       href: "/projects/she-block",
     },
     {
@@ -32,7 +32,7 @@ export default function HeroSlider() {
       title2: "a flyover?",
       tabTitle: "Compartment S4",
       category: "Urban Public Space",
-      image: "/images/slide-3.webp",
+      image: "/images/slide-3.jpg",
       href: "/projects/shivananda-pause-park",
     },
   ];
