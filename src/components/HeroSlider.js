@@ -14,7 +14,7 @@ export default function HeroSlider() {
       title2: "into architecture?",
       tabTitle: "Anomalia Studio LLP",
       category: "Material Innovation",
-      image: "/images/slide-1.webp",
+      image: "/images/slide-1.jpg",
       href: "/projects/mycomuseum",
     },
     {
