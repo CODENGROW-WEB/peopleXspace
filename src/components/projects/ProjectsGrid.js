@@ -82,7 +82,7 @@ export default function ProjectsGrid({
                     </p>
 
                     {/* Metadata */}
-                    <div className="mt-4 text-[10px] sm:text-[11px] font-semibold italic tracking-wider text-neutral-400 uppercase">
+                    <div className="mt-4 text-[10px] sm:text-[11px] font-semibold tracking-wider text-neutral-400 uppercase">
                       {comingSoon ? (
                         <span>COMING SOON</span>
                       ) : (

@@ -1,18 +1,15 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export default function ArticleDetailView({
   article,
   backHref = "/projects",
   backLabel = "BACK TO PROJECTS",
 }) {
-  const scrollRef = useRef(null);
-
   if (!article) return null;
 
   const heroImageSrc =
@@ -34,16 +31,6 @@ export default function ArticleDetailView({
             imageCaption: article.storyImageCaption,
           },
         ];
-
-  const scrollGallery = (direction) => {
-    if (scrollRef.current) {
-      const scrollAmount = 350;
-      scrollRef.current.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth",
-      });
-    }
-  };
 
   return (
     <article className="w-full bg-white text-neutral-900 pb-24 overflow-hidden">
@@ -74,24 +61,9 @@ export default function ArticleDetailView({
             alt={heroImageAlt}
             fill
             priority
-            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-103"
+            className="object-cover object-center"
             sizes="100vw"
           />
-
-          {/* Decorative Curved Accent Mark on Bottom Right */}
-          <div className="absolute right-3 sm:right-6 bottom-3 z-10 pointer-events-none text-neutral-900">
-            <svg
-              width="20"
-              height="26"
-              viewBox="0 0 20 26"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            >
-              <path d="M2 2 C14 8, 16 18, 12 24" />
-            </svg>
-          </div>
         </div>
       </motion.div>
 
@@ -105,7 +77,7 @@ export default function ArticleDetailView({
                 initial={{ y: "100%", opacity: 0 }}
                 animate={{ y: "0%", opacity: 1 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-black leading-[1.05]"
+                className="text-3xl sm:text-4xl md:text-5xl font-sans font-black uppercase tracking-tight text-black leading-[1.05]"
               >
                 {article.heroTitle || article.cardTitle}
               </motion.h1>
@@ -132,7 +104,7 @@ export default function ArticleDetailView({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex flex-col gap-5 text-neutral-600 text-sm sm:text-[15px] leading-relaxed text-justify max-w-2xl font-serif"
+              className="mt-10 sm:mt-12 flex flex-col gap-5 text-neutral-600 text-sm sm:text-[15px] leading-relaxed text-justify max-w-2xl font-serif"
             >
               {(Array.isArray(article.overviewText)
                 ? article.overviewText
@@ -150,9 +122,9 @@ export default function ArticleDetailView({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.7 }}
-                className="mt-5 max-w-2xl"
+                className="mt-20 sm:mt-24 max-w-2xl"
               >
-                <blockquote className="text-lg sm:text-xl md:text-2xl lg:text-[24px] font-serif text-neutral-800 leading-[1.35] tracking-normal text-justify">
+                <blockquote className="text-neutral-800 text-base sm:text-lg font-serif italic leading-relaxed text-justify">
                   &ldquo;{article.quote}&rdquo;
                 </blockquote>
                 {article.quoteAuthor && (
@@ -169,14 +141,14 @@ export default function ArticleDetailView({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="lg:col-span-5 flex flex-col gap-3.5 text-xs border-t lg:border-t-0 pt-6 lg:pt-0.5 border-neutral-100"
+            className="lg:col-span-5 flex flex-col gap-3.5 text-sm sm:text-[15px] font-serif leading-relaxed border-t lg:border-t-0 pt-6 lg:pt-0 border-neutral-100"
           >
             {article.metadata?.map((item) => (
               <div key={item.label} className="flex items-baseline gap-3">
-                <span className="font-normal uppercase tracking-wider text-black w-40 sm:w-44 shrink-0">
-                  {item.label}:
+                <span className="font-normal tracking-wide text-black w-44 sm:w-48 shrink-0">
+                  {item.label.charAt(0).toUpperCase() + item.label.slice(1).toLowerCase()}:
                 </span>
-                <span className="text-neutral-600 font-medium leading-relaxed">
+                <span className="text-neutral-600 font-normal leading-relaxed">
                   {item.parts
                     ? item.parts.map((part, idx) =>
                         part.href ? (
@@ -220,28 +192,13 @@ export default function ArticleDetailView({
                   src={section.bannerImage}
                   alt={section.bannerAlt || section.title || article.cardTitle}
                   fill
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-103"
+                  className="object-cover object-center"
                   sizes="100vw"
                 />
-
-                {/* Decorative Curved Accent Mark on Bottom Right */}
-                <div className="absolute right-4 sm:right-8 bottom-4 z-10 pointer-events-none text-neutral-900">
-                  <svg
-                    width="20"
-                    height="26"
-                    viewBox="0 0 20 26"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  >
-                    <path d="M2 2 C14 8, 16 18, 12 24" />
-                  </svg>
-                </div>
               </div>
               {section.bannerCaption && (
                 <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-                  <p className="mt-3 text-[11px] text-neutral-500 font-serif leading-relaxed text-justify">
+                  <p className="mt-3 text-[10px] text-neutral-500 font-serif leading-relaxed text-justify">
                     {section.bannerCaption}
                   </p>
                 </div>
@@ -260,7 +217,7 @@ export default function ArticleDetailView({
                 transition={{ duration: 0.7 }}
                 className="lg:col-span-7"
               >
-                <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-black mb-6">
+                <h2 className="text-xs sm:text-sm font-sans font-extrabold uppercase tracking-[0.2em] text-black mb-6">
                   {section.title}
                 </h2>
 
@@ -290,7 +247,7 @@ export default function ArticleDetailView({
                     />
                   </div>
                   {section.imageCaption && (
-                    <p className="mt-3 text-[11px] text-neutral-500 font-serif leading-relaxed text-justify">
+                    <p className="mt-3 text-[10px] text-neutral-500 font-serif leading-relaxed text-justify">
                       {section.imageCaption}
                     </p>
                   )}
@@ -306,10 +263,7 @@ export default function ArticleDetailView({
       {/* ============================================================== */}
       {article.gallery?.length > 0 && (
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 pt-12 border-t border-neutral-100">
-          <div
-            ref={scrollRef}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-start"
-          >
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-start">
             {article.gallery.map((item, index) => (
               <motion.div
                 key={index}
@@ -328,31 +282,11 @@ export default function ArticleDetailView({
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 </div>
-                <p className="mt-3 text-[11px] text-neutral-500 font-serif leading-relaxed text-justify">
+                <p className="mt-3 text-[10px] text-neutral-500 font-serif leading-relaxed text-justify">
                   {item.caption}
                 </p>
               </motion.div>
             ))}
-          </div>
-
-          {/* Carousel Arrow Buttons */}
-          <div className="flex items-center justify-center gap-3 mt-12">
-            <button
-              type="button"
-              onClick={() => scrollGallery("left")}
-              aria-label="Previous gallery slide"
-              className="w-9 h-9 rounded-full border border-neutral-300 flex items-center justify-center text-neutral-600 hover:text-black hover:border-black hover:scale-110 transition-all focus:outline-none"
-            >
-              <ArrowLeft size={15} />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollGallery("right")}
-              aria-label="Next gallery slide"
-              className="w-9 h-9 rounded-full border border-neutral-300 flex items-center justify-center text-neutral-600 hover:text-black hover:border-black hover:scale-110 transition-all focus:outline-none"
-            >
-              <ArrowRight size={15} />
-            </button>
           </div>
         </div>
       )}

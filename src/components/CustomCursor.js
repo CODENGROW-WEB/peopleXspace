@@ -83,25 +83,6 @@ export default function CustomCursor() {
       >
         <div className="w-2.5 h-2.5 rounded-full bg-[#FACC15] shadow-[0_0_4px_rgba(0,0,0,0.2)]" />
       </motion.div>
-
-      {/* 2. Smooth Floating Trailing Ring */}
-      <motion.div
-        style={{
-          x: ringX,
-          y: ringY,
-        }}
-        animate={{
-          opacity: isVisible ? (isHovered ? 0.95 : 0.75) : 0,
-          scale: isHovered ? 1.8 : 1,
-          borderColor: isHovered ? "rgba(234, 179, 8, 0.95)" : "rgba(250, 204, 21, 0.7)",
-          backgroundColor: isHovered ? "rgba(250, 204, 21, 0.14)" : "transparent",
-        }}
-        transition={{
-          scale: { type: "spring", damping: 18, stiffness: 280 },
-          opacity: { duration: 0.2 },
-        }}
-        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center rounded-full border-[1.5px] border-[#FACC15] w-8 h-8"
-      />
     </div>
   );
 }

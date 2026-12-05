@@ -5,8 +5,8 @@ export const articles = [
     cardTitle: "Can fungi find their way into architecture?",
     cardDescription:
       "A little fungi, a lot of possibilities. Anomalia Studio takes mycelium from the forest floor to the architectural stage with two installations in Venice and Seoul.",
-    cardDate: "December 2, 2026",
-    cardAuthor: "PeopleXSpaces",
+    cardDate: "2025",
+    cardAuthor: "ANOMALIA STUDIO LLP",
     cardImage: "/images/projects/mycomuseum/mycomuseum-card.jpg",
 
     // Detail Hero Section
@@ -62,11 +62,36 @@ export const articles = [
       },
       {
         label: "LEAD ARCHITECT(S)",
-        value: "Bhakti V Loonawat and Suyash Sawant",
+        parts: [
+          {
+            text: "Bhakti V Loonawat",
+            href: "https://www.instagram.com/bha_lu/?hl=en",
+          },
+          { text: " and " },
+          {
+            text: "Suyash Sawant",
+            href: "https://www.instagram.com/suyash_ar.des/?hl=en",
+          },
+        ],
       },
       {
         label: "PROJECT TEAM / TEAM OF ARCHITECTS",
-        value: "Bhakti V Loonawat, Suyash Sawant and Harsh Parab",
+        parts: [
+          {
+            text: "Bhakti V Loonawat",
+            href: "https://www.instagram.com/bha_lu/?hl=en",
+          },
+          { text: ", " },
+          {
+            text: "Suyash Sawant",
+            href: "https://www.instagram.com/suyash_ar.des/?hl=en",
+          },
+          { text: " and " },
+          {
+            text: "Harsh Parab",
+            href: "https://www.instagram.com/harshparab_/?hl=en",
+          },
+        ],
       },
       {
         label: "PHOTOGRAPHY COURTESY",
@@ -148,8 +173,8 @@ export const articles = [
     cardTitle: "Is there life beneath a flyover?",
     cardDescription:
       "Beneath Bengaluru’s Shivananda Flyover, Compartment S4 reclaims 350 metres of urban infrastructure as Pause Park, a purpose for an overlooked stretch of the city.",
-    cardDate: "December 2, 2026",
-    cardAuthor: "PeopleXSpaces",
+    cardDate: "2025",
+    cardAuthor: "COMPARTMENT S4",
     cardImage: "/images/projects/pause-park/pause-park-card.jpg",
 
     // Detail Hero Section
@@ -198,8 +223,47 @@ export const articles = [
       },
       {
         label: "LEAD ARCHITECT(S)",
-        value:
-          "Nishita Parmar, Kishan Shah, Vedanti Agarwal, Monik Shah, Aman Amin, Prashik Choudhry, Manuni Patel, Krishna Parikh",
+        parts: [
+          {
+            text: "Nishita Parmar",
+            href: "https://www.instagram.com/nishita2311?cnvx=dXAxN3M0eHF6dTFw",
+          },
+          { text: ", " },
+          {
+            text: "Kishan Shah",
+            href: "https://www.instagram.com/mellow.mumblings?dmpr=MWlta251d2s0cXc2eQ%3D%3D",
+          },
+          { text: ", " },
+          {
+            text: "Vedanti Agarwal",
+            href: "https://www.instagram.com/vedanti.agarwal?avpt=MXF4cDk5cWpjd2thYg%3D%3D",
+          },
+          { text: ", " },
+          {
+            text: "Monik Shah",
+            href: "https://www.instagram.com/monik.shah93/",
+          },
+          { text: ", " },
+          {
+            text: "Aman Amin",
+            href: "https://www.instagram.com/betweentwodoors/",
+          },
+          { text: ", " },
+          {
+            text: "Prashik Choudhry",
+            href: "https://www.instagram.com/prashikc/",
+          },
+          { text: ", " },
+          {
+            text: "Manuni Patel",
+            href: "https://www.instagram.com/man_uni/",
+          },
+          { text: ", " },
+          {
+            text: "Krishna Parikh",
+            href: "https://www.instagram.com/krishnaparikh23/",
+          },
+        ],
       },
       {
         label: "PROJECT TEAM / TEAM OF ARCHITECTS",
@@ -284,8 +348,8 @@ export const articles = [
     cardTitle: "Where Does Caregiving Belong in the City?",
     cardDescription:
       "Through four breastfeeding centres across Surat, Aangan Collaborative reconsiders how public infrastructure can make space for caregiving without asking women to withdraw from public life.",
-    cardDate: "December 2, 2026",
-    cardAuthor: "PeopleXSpaces",
+    cardDate: "2024",
+    cardAuthor: "AANGAN COLLABORATIVE LLP",
     cardImage: "/images/projects/she-block/she-block-card.jpg",
 
     // Detail Hero Section
@@ -332,9 +396,27 @@ export const articles = [
       },
       {
         label: "LEAD ARCHITECT(S)",
-        value: "Ar. Vishal Shah, Ar. Vishal Desai",
+        parts: [
+          {
+            text: "Vishal Shah",
+            href: "https://www.instagram.com/vishal_aangan/?hl=en",
+          },
+          { text: ", " },
+          {
+            text: "Vishal Desai",
+            href: "https://www.instagram.com/vishaldesai11/?hl=en",
+          },
+        ],
       },
-      { label: "PROJECT LEAD", value: "Ar. Prakruti Desai" },
+      {
+        label: "PROJECT LEAD",
+        parts: [
+          {
+            text: "Prakruti Desai",
+            href: "https://www.instagram.com/prakruti_ramchandra/?hl=en",
+          },
+        ],
+      },
       { label: "PROJECT TEAM", value: "Aesha Shah, Harry Icecreamwala" },
       {
         label: "PHOTOGRAPHY COURTESY",

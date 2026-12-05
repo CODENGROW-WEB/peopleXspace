@@ -14,6 +14,8 @@ const teamMembers = [
     bio: "An architect by training and a writer by curiosity, Melissa Fernandes is drawn to the stories hidden in buildings, streets and cities. Her interests move between architecture, urbanism and culture, often finding inspiration in the most unexpected places \u2014 an orange tree, a public square or the everyday life of a city. Through People \u00D7 Spaces, she follows these curiosities, questioning how we shape our surroundings and how they, in turn, shape us.",
     quote:
       "\u201CWhen I'm not writing, I'm probably catching a flight, planning my schedule for my next adventure or figuring out where to eat in a new city. I love meeting people, trying unfamiliar food and getting a glimpse into lives different from my own. A good book and a French press are my other constants.\u201D",
+    instagramUrl:
+      "https://www.instagram.com/_melfernandez172_?bqrl=N2xnOXNkMzYxaXl3&utm_source=",
   },
   {
     id: "vedant-patil",
@@ -23,6 +25,8 @@ const teamMembers = [
     bio: "Trained as an architect, driven by a curiosity for all things creative, Vedant explores the intersection of architecture, branding and visual communication, with interests in brand strategy, digital storytelling and translating ideas into meaningful visual narratives that shape brand identities.",
     quote:
       "\u201CBeyond the drawing board, I am often found with a cup of coffee, watching sitcoms, occasionally reading a book or admiring little visual details around, from cloud formations and vibrant colours to beautiful landscapes.\u201D",
+    instagramUrl:
+      "https://www.instagram.com/vedanttt._?dmpr=dGszNGtxbTl4ZGV3",
   },
   {
     id: "gauri-sharma",
@@ -32,6 +36,8 @@ const teamMembers = [
     bio: "An architect and a creative enthusiast by passion, she enjoys exploring different forms of visual storytelling. With an interest in architecture, design and motion graphics, she brings together spatial thinking and visual creativity to communicate ideas in unique ways.",
     quote:
       "\u201CBeyond plans, drawings and site coordination, I enjoy exploring ideas through books, learning new skills and following the occasional creative rabbit hole.\u201D",
+    instagramUrl:
+      "https://www.instagram.com/gauriiiisharma?lqvp=MWNqcDZhMzJvd2gydw==",
   },
 ];
 
@@ -79,12 +85,26 @@ function TeamFlipCard({ member, index }) {
               </h2>
               <p className="text-xs text-neutral-500 mt-1">{member.role}</p>
             </div>
-            <span
-              aria-hidden="true"
-              className="w-7 h-7 rounded-full bg-neutral-100 text-neutral-500 flex items-center justify-center shrink-0"
-            >
-              <RotateCw size={13} />
-            </span>
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href={member.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`${member.name} Instagram`}
+                className="w-7 h-7 rounded-full bg-neutral-100 text-neutral-600 hover:bg-black hover:text-white flex items-center justify-center transition-colors"
+              >
+                <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+              </a>
+              <span
+                aria-hidden="true"
+                className="w-7 h-7 rounded-full bg-neutral-100 text-neutral-500 flex items-center justify-center shrink-0"
+              >
+                <RotateCw size={13} />
+              </span>
+            </div>
           </div>
         </div>
 
@@ -94,18 +114,40 @@ function TeamFlipCard({ member, index }) {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 className="text-base sm:text-lg font-bold tracking-tight text-black">
-                  {member.name}
+                  <a
+                    href={member.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="hover:underline underline-offset-4 decoration-neutral-400 hover:decoration-black transition-colors"
+                  >
+                    {member.name}
+                  </a>
                 </h2>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 mt-1">
                   {member.role}
                 </p>
               </div>
-              <span
-                aria-hidden="true"
-                className="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0"
-              >
-                <RotateCw size={13} />
-              </span>
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href={member.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  aria-label={`${member.name} Instagram`}
+                  className="w-7 h-7 rounded-full bg-neutral-200/80 text-neutral-700 hover:bg-black hover:text-white flex items-center justify-center transition-colors"
+                >
+                  <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                  </svg>
+                </a>
+                <span
+                  aria-hidden="true"
+                  className="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center shrink-0"
+                >
+                  <RotateCw size={13} />
+                </span>
+              </div>
             </div>
 
             <div className="w-10 h-[1px] bg-neutral-300 my-4" />
@@ -148,7 +190,7 @@ export default function AboutContent() {
               rel="noopener noreferrer"
               className="font-semibold text-black underline underline-offset-4 decoration-neutral-300 hover:decoration-black transition-colors"
             >
-              People &times; Spaces
+              <span className="text-[#EAB308]">People</span> &times; Spaces
             </a>{" "}
             is an independent publication exploring architecture, urbanism and
             the cultural and social forces that shape the spaces we inhabit. A

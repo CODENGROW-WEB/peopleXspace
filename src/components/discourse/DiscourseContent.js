@@ -11,7 +11,7 @@ export default function DiscourseContent() {
       {/* ============================================================== */}
       {/* 1. TOP HERO: THE DISCOURSE                                     */}
       {/* ============================================================== */}
-      <section className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[21/9] min-h-[460px] sm:min-h-[520px] lg:min-h-[600px] overflow-hidden bg-neutral-100">
+      <section className="relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/9] max-h-[82vh] min-h-[420px] sm:min-h-[500px] overflow-hidden bg-neutral-100">
         {/* Background Image: Collective discussion under pine tree */}
         <Image
           src="/images/discourse-hero.webp"

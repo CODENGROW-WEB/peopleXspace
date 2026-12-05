@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
 
@@ -14,6 +15,7 @@ export default function HeroSlider() {
       tabTitle: "Anomalia Studio LLP",
       category: "Material Innovation",
       image: "/images/slide-1.webp",
+      href: "/projects/mycomuseum",
     },
     {
       num: "02",
@@ -22,6 +24,7 @@ export default function HeroSlider() {
       tabTitle: "Aangan Collaborative LLP",
       category: "Social Infrastructure",
       image: "/images/slide-2.webp",
+      href: "/projects/she-block",
     },
     {
       num: "03",
@@ -30,6 +33,7 @@ export default function HeroSlider() {
       tabTitle: "Compartment S4",
       category: "Urban Public Space",
       image: "/images/slide-3.webp",
+      href: "/projects/shivananda-pause-park",
     },
   ];
 
@@ -58,7 +62,7 @@ export default function HeroSlider() {
         <motion.div
           key={currentIndex}
           initial={{ opacity: 0, scale: 1 }}
-          animate={{ opacity: 1, scale: 1.07 }}
+          animate={{ opacity: 1, scale: 1.03 }}
           exit={{ opacity: 0 }}
           transition={{
             opacity: { duration: 0.9, ease: "easeInOut" },
@@ -157,13 +161,13 @@ export default function HeroSlider() {
               transition={{ duration: 0.5, delay: 0.25 }}
               className="mt-8"
             >
-              <a
-                href="#about"
+              <Link
+                href={currentSlide.href}
                 className="inline-flex items-center gap-2.5 bg-white text-black hover:bg-neutral-100 transition-all duration-300 font-bold text-xs uppercase tracking-[0.25em] px-7 py-3.5 shadow-md group hover:-translate-y-0.5"
               >
                 <Plus size={14} className="text-black transition-transform group-hover:rotate-90 duration-300" />
                 <span>VIEW MORE</span>
-              </a>
+              </Link>
             </motion.div>
           </motion.div>
         </AnimatePresence>

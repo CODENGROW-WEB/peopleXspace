@@ -89,19 +89,6 @@ export default function PortfolioGrid() {
         >
           <ArrowUp size={16} />
         </button>
-        {/* Curved accent mark */}
-        <svg
-          width="20"
-          height="24"
-          viewBox="0 0 20 24"
-          fill="none"
-          stroke="black"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          className="translate-x-1"
-        >
-          <path d="M2 2 C14 8, 16 16, 12 22" />
-        </svg>
       </div>
     </section>
   );
