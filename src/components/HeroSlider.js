@@ -23,7 +23,7 @@ export default function HeroSlider() {
       title2: "Belong in the City?",
       tabTitle: "Aangan Collaborative LLP",
       category: "Social Infrastructure",
-      image: "/images/slide-2.jpg",
+      image: "/images/slide-2.webp",
       href: "/projects/she-block",
     },
     {
@@ -32,7 +32,7 @@ export default function HeroSlider() {
       title2: "a flyover?",
       tabTitle: "Compartment S4",
       category: "Urban Public Space",
-      image: "/images/slide-3.jpg",
+      image: "/images/slide-3.webp",
       href: "/projects/shivananda-pause-park",
     },
   ];
@@ -184,9 +184,8 @@ export default function HeroSlider() {
               <button
                 key={slide.num}
                 onClick={() => setCurrentIndex(idx)}
-                className={`p-4 sm:p-6 lg:p-7 text-left transition-all duration-200 focus:outline-none group relative overflow-hidden ${
-                  isActive ? "bg-white" : "bg-neutral-50/70 hover:bg-white"
-                }`}
+                className={`p-4 sm:p-6 lg:p-7 text-left transition-all duration-200 focus:outline-none group relative overflow-hidden ${isActive ? "bg-white" : "bg-neutral-50/70 hover:bg-white"
+                  }`}
               >
                 {/* Active Tab Top Progress Line (fills over 6 seconds) */}
                 {isActive && (
@@ -201,18 +200,16 @@ export default function HeroSlider() {
 
                 {/* Number */}
                 <span
-                  className={`block text-[11px] sm:text-xs font-semibold mb-1 transition-colors ${
-                    isActive ? "text-black" : "text-neutral-400 group-hover:text-neutral-600"
-                  }`}
+                  className={`block text-[11px] sm:text-xs font-semibold mb-1 transition-colors ${isActive ? "text-black" : "text-neutral-400 group-hover:text-neutral-600"
+                    }`}
                 >
                   {slide.num}
                 </span>
 
                 {/* Title */}
                 <p
-                  className={`text-[11px] sm:text-xs md:text-[13px] font-bold uppercase tracking-tight leading-tight transition-colors line-clamp-2 ${
-                    isActive ? "text-black font-extrabold" : "text-neutral-500 group-hover:text-black"
-                  }`}
+                  className={`text-[11px] sm:text-xs md:text-[13px] font-bold uppercase tracking-tight leading-tight transition-colors line-clamp-2 ${isActive ? "text-black font-extrabold" : "text-neutral-500 group-hover:text-black"
+                    }`}
                 >
                   {slide.tabTitle}
                 </p>

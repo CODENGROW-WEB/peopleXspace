@@ -490,7 +490,7 @@ export const articles = [
           "As people move along the street, the centre's curved brick walls and metal railings define its presence without completely closing it off from its surroundings.",
       },
       {
-        image: "/images/projects/she-block/she-block-card.jpg",
+        image: "/images/projects/she-block/she-block-gallery-3.jpg",
         caption:
           "Set along the street and beneath the shade of existing trees, SHE Block by Aangan Collaborative forms part of the everyday public landscape, with its entrance facing the movement of the city.",
       },
