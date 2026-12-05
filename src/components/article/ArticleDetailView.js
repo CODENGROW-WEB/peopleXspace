@@ -196,13 +196,6 @@ export default function ArticleDetailView({
                   sizes="100vw"
                 />
               </div>
-              {section.bannerCaption && (
-                <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-                  <p className="mt-3 text-[10px] text-neutral-500 font-serif leading-relaxed text-justify">
-                    {section.bannerCaption}
-                  </p>
-                </div>
-              )}
             </motion.div>
           )}
 
