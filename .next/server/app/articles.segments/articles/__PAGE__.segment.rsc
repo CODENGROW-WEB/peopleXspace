@@ -1,0 +1,34 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/0lt8xtb-ljdqv.js"
+3:"/_next/static/chunks/12cnmm8uwotzb.js"
+4:I[83359,["$2","$3"],"default"]
+5:I[39756,["$2","$3"],"default"]
+6:I[37457,["$2","$3"],"default"]
+d:"/_next/static/chunks/3_pfils_vaftk.js"
+e:"/_next/static/chunks/32qc5vp6ov1le.js"
+f:I[90468,["$2","$3","$d","$e"],"default"]
+10:I[6881,["$2","$3","$d","$e"],"default"]
+11:I[40238,["$2","$3","$d","$e"],"default"]
+12:I[97367,["$2","$3"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$2","$3"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$2","$3"],"$18"]
+1a:I[27201,["$2","$3"],"IconMark"]
+:HL["/_next/static/chunks/0w5nlzl45h46x.css","style"]
+8:X
+b:X
+b:C
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white","children":[["$","$Lf",null,{}],["$","main",null,{"className":"flex-1 flex flex-col","children":["$","$L10",null,{"title":"ARTICLES","basePath":"/articles","comingSoon":true}]}],["$","$L11",null,{}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/3_pfils_vaftk.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/32qc5vp6ov1le.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$8"}}]]
+9:[["children",{"s":"articles","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0w5nlzl45h46x.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0lt8xtb-ljdqv.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/12cnmm8uwotzb.js","async":true}]],["$","html",null,{"lang":"en","className":"h69qWW_variable w_p2Lq_variable _4960hW_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full flex flex-col","children":[["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Articles — People × Spaces"}],["$","meta","1",{"name":"description","content":"Explore our upcoming essays, interviews, and stories on architecture, people, place, and culture."}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.2mea26wyapb4_.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","3",{"rel":"icon","href":"/icon.png?icon.3so1s1rr_ozbe.png","sizes":"256x256","type":"image/png"}],["$","link","4",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.39i3oqda8krf5.png","sizes":"180x180","type":"image/png"}],["$","$L1a","5",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$8"}},"a":"$@1c","u":"$@1d","b":"IDO2zjjNj7TP64RmBWY6m"}
+14:null
+8:300
+1d:true
+8:C
+1c:0
+a:"$undefined"
+7:"$undefined"
+1b:"$undefined"
+15:"$undefined"
